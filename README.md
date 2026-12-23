@@ -9,10 +9,12 @@ TOPOS makes a 3D head with fixed topology from a single picture. It is the work 
 
 ## Files
 
-They are in this repository's [Releases](../../releases). `TOPOS-DiT.model.pth` is larger than GitHub allows for one file, so it is split in two parts.
+- `TOPOS-VAE.model.pth`
+- `TOPOS-DiT/part_*`: `TOPOS-DiT.model.pth`, split because GitHub allows at most 100 MB per file.
 
 ```bash
-cat TOPOS-DiT.model.pth.part1 TOPOS-DiT.model.pth.part2 > TOPOS-DiT.model.pth
+git clone --depth 1 https://github.com/hotfusion/TOPOS.git topos-models && cd topos-models
+cat TOPOS-DiT/part_* > TOPOS-DiT.model.pth
 sha256sum -c SHA256SUMS
 ```
 
